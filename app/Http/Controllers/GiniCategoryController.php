@@ -24,10 +24,7 @@ public function sync(){
         ];
     }
     else{
-        return ['status'=>$giniCategories['status'],
-        "Categories Synced Successfully"];
-    }
-    $categories=$giniCategories ['data'];
+         $categories=$giniCategories ['data'];
     foreach($categories as $Category){
         $parent = GiniCategory::updateOrCreate([
             'gini_category_id'=>$Category['id'],
@@ -44,6 +41,10 @@ public function sync(){
         }
         }
 
+    }
+
+        return ['status'=>$giniCategories['status'],
+        "Categories Synced Successfully"];
     }
 
 
