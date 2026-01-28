@@ -35,25 +35,9 @@ class ProductController extends Controller
             'price'=>$productData['price'],
             'category_id'=>$productData['category_id'],
             'sub_category_id'=>$productData['sub_category_id'],
-            'description'=>"llll",
-            'security_stock'=>10,
-            'qantity'=>1,
-            'is_visible'=>true,
-            'images'=>[],
-
         ]);
 
-         $dataCreated=[
-             'name'=>$productData['name'],
-            'price'=>$productData['price'],
-            'category_id'=>$productData['category_id'],
-            'sub_category_id'=>$productData['sub_category_id'],
-            'description'=>"llll",
-            'security_stock'=>10,
-            'qantity'=>20,
-            'is_visible'=>true,
-            'images'=>[],
-         ];
+        
         //store gini product
         $apiResponse=$this->giniApiService->createProduct($dataCreated);
         // update local with gini id
