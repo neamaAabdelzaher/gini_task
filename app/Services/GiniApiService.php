@@ -44,22 +44,22 @@ class GiniApiService
      public function createProduct(array $data){
          $response = Http::withHeaders(['X-APP-KEY' => config('services.gini.key'),'Accept' => 'application/json'])
          ->post($this->baseUrl . '/products', $data);
-        //  if(!$response->successful()){
-        //     return [
-        //         'error' => true,
-        //         'body' => $response->body(),
-        //         'status' => $response->status(),
-        //         'message' => $response->json()['message']
+         if(!$response->successful()){
+            return [
+                'error' => true,
+                'body' => $response->body(),
+                'status' => $response->status(),
+                'message' => $response->json()['message']
 
 
-        //     ];
+            ];
 
 
-        //  }
+         }
 
 
-     dd($response->json());
-         return ['gini_product_id'=>$response->json()['data']['id']] ;
+     // dd($response->json());
+         return ['gini_product_id'=>$response->json()['data']['id']] || null; ;
      }
 
 
